@@ -125,6 +125,7 @@ export default function HomeAbout() {
       </div>
 
       {/* ── Client logos marquee ──────────────────────────────────────── */}
+      <p className="home-about__logos-label">{about.logosLabel}</p>
       <div className="home-about__marquee" aria-hidden="true">
         <div className="home-about__marquee-track">
           {[...assets.clients, ...assets.clients].map((logo, i) => (

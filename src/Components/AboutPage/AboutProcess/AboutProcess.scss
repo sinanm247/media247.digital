@@ -22,6 +22,32 @@
     text-indent: 27%;
   }
 
+  &__note {
+    @include page-gutter;
+    width: 100%;
+    margin: 0;
+    padding-top: clamp(18px, 2vw, 28px);
+    font-family: $font-sans;
+    font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+    font-weight: $fw-regular;
+    line-height: 1.5;
+    color: $text;
+  }
+
+  &__closing {
+    @include page-gutter;
+    max-width: 40rem;
+    margin: 0;
+    padding-top: clamp(36px, 5vw, 64px);
+    padding-bottom: clamp(8px, 2vw, 16px);
+    font-family: $font-sans;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: $fw-medium;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    color: #000000;
+  }
+
   &__media {
     @include page-gutter;
     margin: clamp(28px, 4vw, 40px) 0 0;

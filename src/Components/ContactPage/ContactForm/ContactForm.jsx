@@ -16,8 +16,23 @@ const EMPTY = {
 };
 
 export default function ContactForm({ withNav = true }) {
-  const { title, intro, submit, email, categoryPlaceholder, emailPlaceholder, messagePlaceholder } =
-    SITE_CONTENT.contactPage;
+  const {
+    title,
+    intro,
+    submit,
+    email,
+    categoryPlaceholder,
+    emailPlaceholder,
+    messagePlaceholder,
+    lead,
+    paragraphs,
+    formTitle,
+    formText,
+    pageSubmit,
+    asideTitle,
+    asideBody,
+    location,
+  } = SITE_CONTENT.contactPage;
   const categories = SITE_CONTENT.services.list.map((item) => item.title);
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
@@ -75,9 +90,28 @@ export default function ContactForm({ withNav = true }) {
               <span className="contact-form__mark" aria-hidden="true">”</span>
             </span>
           </Heading>
-          <p className="contact-form__intro enter-rise" style={enterStyle(200, 20, 1170, 'spring')}>
-            <span className="enter-rise__in">{intro}</span>
-          </p>
+          {withNav ? (
+            <>
+              <p className="contact-form__lead enter-rise" style={enterStyle(160, 20, 1170, 'spring')}>
+                <span className="enter-rise__in">{lead}</span>
+              </p>
+              {paragraphs.map((paragraph) => (
+                <p key={paragraph} className="contact-form__intro enter-rise" style={enterStyle(200, 20, 1170, 'spring')}>
+                  <span className="enter-rise__in">{paragraph}</span>
+                </p>
+              ))}
+              <div className="contact-form__form-head enter-rise" style={enterStyle(260, 20, 1170, 'spring')}>
+                <span className="enter-rise__in">
+                  <h2 className="contact-form__form-title">{formTitle}</h2>
+                  <p className="contact-form__form-text">{formText}</p>
+                </span>
+              </div>
+            </>
+          ) : (
+            <p className="contact-form__intro enter-rise" style={enterStyle(200, 20, 1170, 'spring')}>
+              <span className="enter-rise__in">{intro}</span>
+            </p>
+          )}
 
           <div className="contact-form__grid">
             <label className="contact-form__field enter-rise" style={enterStyle(300, 20, 1170, 'spring')}>
@@ -158,10 +192,23 @@ export default function ContactForm({ withNav = true }) {
           </div>
 
           <div className="enter-rise" style={enterStyle(800, 20, 1170, 'spring')}>
-            <button type="submit" className="contact-form__submit enter-rise__in">{submit}</button>
+            <button type="submit" className="contact-form__submit enter-rise__in">
+              {withNav ? pageSubmit : submit}
+            </button>
           </div>
         </form>
       </div>
+
+      {withNav && (
+        <aside className="contact-form__aside">
+          <h2 className="contact-form__aside-title">{asideTitle}</h2>
+          <p className="contact-form__aside-body">{asideBody}</p>
+          <p className="contact-form__aside-meta">
+            <a href={`mailto:${email}`}>{email}</a>
+            <span>{location}</span>
+          </p>
+        </aside>
+      )}
     </section>
   );
 }

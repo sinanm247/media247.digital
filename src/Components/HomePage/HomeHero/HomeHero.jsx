@@ -21,8 +21,8 @@ const CROSS_POSITIONS = [
   { top: '64%', left: '44%' },
 ];
 
-const SERVICE_TAGS = ['Content Creation', 'Performance Marketing', 'Social Media'];
 const assets = THEME_ASSETS['theme-1'];
+const { eyebrow, cta, tags: SERVICE_TAGS } = SITE_CONTENT.hero;
 
 export default function HomeHero() {
   const sectionRef = useRef(null);
@@ -74,11 +74,10 @@ export default function HomeHero() {
   const headlineWords = SITE_CONTENT.hero.headline.split(' ');
   const headlineLast = headlineWords.pop();
   const headlineLead = headlineWords.join(' ');
-  const tagMotion = [
-    { delay: 900, y: 10 },
-    { delay: 1100, y: 8 },
-    { delay: 1300, y: 6 },
-  ];
+  const tagMotion = SERVICE_TAGS.map((_, i) => ({
+    delay: 900 + i * 120,
+    y: Math.max(4, 10 - i),
+  }));
 
   return (
     <section
@@ -119,7 +118,7 @@ export default function HomeHero() {
         <p className="home-hero__eyebrow enter-rise" style={enterStyle(300, 10, 500)}>
           <span className="enter-rise__in">
             <span className="home-hero__eyebrow-dot" aria-hidden="true" />
-            Digital Marketing Agency
+            {eyebrow}
           </span>
         </p>
 
@@ -138,7 +137,7 @@ export default function HomeHero() {
 
         <div className="enter-rise" style={enterStyle(600, 0, 1170, 'spring')}>
           <a href="#services" className="home-hero__cta enter-rise__in">
-            <span>Explore Now</span>
+            <span>{cta}</span>
             <span className="home-hero__cta-line" aria-hidden="true" />
             <span className="home-hero__cta-arrow" aria-hidden="true">↗</span>
           </a>

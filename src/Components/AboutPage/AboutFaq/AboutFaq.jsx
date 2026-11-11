@@ -6,9 +6,10 @@ import { THEME_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import './AboutFaq.scss';
 
-export default function AboutFaq({ curtain = '#111111', sectionNum, label }) {
+export default function AboutFaq({ curtain = '#111111', sectionNum, label, items: itemsOverride }) {
   const faq = SITE_CONTENT.aboutPage.faq;
-  const { showreel, items } = faq;
+  const { showreel } = faq;
+  const items = itemsOverride || faq.items;
   const stripIndex = sectionNum || faq.sectionNum;
   const stripLabel = label || faq.label;
   const { theme } = useTheme();

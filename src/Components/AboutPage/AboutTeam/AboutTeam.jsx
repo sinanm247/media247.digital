@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import AboutStrip from '../AboutStrip/AboutStrip';
+import LineReveal from '../../Common/LineReveal/LineReveal';
 import { useInclineReveal } from '../../../Hooks/useInclineReveal';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import ahmed from '../../../assets/Theme-1/Team/Ahmed.webp';
@@ -31,7 +32,7 @@ const MIN_COPIES = 2;
 
 export default function AboutTeam() {
   const sectionRef = useRef(null);
-  const { sectionNum, label, members } = SITE_CONTENT.aboutPage.team;
+  const { sectionNum, label, heading, members } = SITE_CONTENT.aboutPage.team;
   useInclineReveal(sectionRef);
   const copies = Math.max(MIN_COPIES, Math.ceil(8 / members.length));
   const row = Array.from({ length: copies }, () => members).flat();
@@ -39,15 +40,15 @@ export default function AboutTeam() {
 
   return (
     <section ref={sectionRef} className="about-team" aria-labelledby="about-team-title">
-      <h2 id="about-team-title" className="about-team__sr">
-        Meet our team
-      </h2>
       <AboutStrip index={sectionNum} label={label} tone="dark" />
+      <h2 id="about-team-title" className="about-team__heading">
+        <LineReveal indent="27%">{heading}</LineReveal>
+      </h2>
 
       <ul className="about-team__sr">
         {members.map((member) => (
           <li key={member.id}>
-            {member.name}, {member.role}
+            {member.name}, {member.role}. {member.line}
           </li>
         ))}
       </ul>
@@ -64,6 +65,7 @@ export default function AboutTeam() {
               <figcaption className="about-team__caption">
                 <span className="about-team__name">{member.name}</span>
                 <span className="about-team__role">{member.role}</span>
+                {member.line && <span className="about-team__line">{member.line}</span>}
               </figcaption>
             </figure>
           ))}

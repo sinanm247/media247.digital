@@ -3,6 +3,7 @@ import Seo from '../Components/Common/Seo/Seo';
 import AboutFaq from '../Components/AboutPage/AboutFaq/AboutFaq';
 import ServicesHero from '../Components/ServicesPage/ServicesHero/ServicesHero';
 import ServicesList from '../Components/ServicesPage/ServicesList/ServicesList';
+import { SITE_CONTENT } from '../Datasets/siteContent';
 import { useSectionTheme } from '../Context/SectionThemeContext';
 
 const SERVICES_PAGE_THEME = {
@@ -23,8 +24,8 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title="Services | Media247 Digital"
-        description="Content, paid media, social, SEO, programmatic, and the site the traffic lands on. Media247 Digital, Dubai."
+        title="Digital Marketing Services Dubai | SEO, Social, Web | Media247"
+        description="SEO, social media management, performance marketing, content creation, website design and programmatic ads from one Dubai digital marketing agency."
         path="/services"
       />
       <main>
@@ -32,7 +33,7 @@ export default function ServicesPage() {
           <ServicesHero />
           <ServicesList />
         </div>
-        <AboutFaq curtain="#111111" sectionNum="02" />
+        <AboutFaq curtain="#111111" sectionNum="02" items={SITE_CONTENT.services.faq} />
       </main>
     </>
   );

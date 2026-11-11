@@ -6,6 +6,7 @@ import AboutTeam from '../Components/AboutPage/AboutTeam/AboutTeam';
 import AboutFigures from '../Components/AboutPage/AboutFigures/AboutFigures';
 import AboutWork from '../Components/AboutPage/AboutWork/AboutWork';
 import AboutFaq from '../Components/AboutPage/AboutFaq/AboutFaq';
+import { SITE_CONTENT } from '../Datasets/siteContent';
 import { useSectionTheme } from '../Context/SectionThemeContext';
 
 const ABOUT_PAGE_THEME = {
@@ -26,8 +27,8 @@ export default function AboutPage() {
   return (
     <>
       <Seo
-        title="About | Media247 Digital"
-        description="Media247 Digital is a performance marketing agency in Dubai. Strategy, media, creative, and reporting, measured on the number agreed before launch."
+        title="About Media247 Digital | Dubai Digital Marketing Agency"
+        description="Media247 Digital is a Dubai marketing agency with an offline advantage. We diagnose, build and adjust campaigns against a target number. Meet the team."
         path="/about"
       />
       <main>
@@ -38,7 +39,12 @@ export default function AboutPage() {
         <AboutTeam />
         {/* <AboutFigures /> */}
         {/* <AboutWork /> */}
-        <AboutFaq />
+        <AboutFaq
+          items={[
+            ...SITE_CONTENT.aboutPage.faq.items,
+            ...SITE_CONTENT.aboutPage.faq.aboutExtra,
+          ]}
+        />
       </main>
     </>
   );

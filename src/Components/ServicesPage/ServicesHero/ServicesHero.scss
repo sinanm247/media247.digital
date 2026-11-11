@@ -58,7 +58,7 @@
   &__title {
     margin: 0;
     font-family: $font-sans;
-    font-size: clamp(3.4rem, 6.9vw, 100px);
+    font-size: clamp(2.15rem, 4.6vw, 68px);
     font-weight: $fw-medium;
     letter-spacing: -0.03em;
     line-height: 0.92;
@@ -78,7 +78,7 @@
   }
 
   &__caption {
-    max-width: 28ch;
+    max-width: 36ch;
     margin: 0 8vw 10px 0;
     font-family: $font-sans;
     font-size: 12px;

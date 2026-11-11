@@ -10,6 +10,19 @@
   overflow: hidden;
   @include incline-curtain($white);
 
+  &__heading {
+    @include page-gutter;
+    margin: 0;
+    padding-top: clamp(40px, 5vw, 72px);
+    font-family: $font-sans;
+    font-size: clamp(2rem, 4.86vw, 70px);
+    font-weight: $fw-medium;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: #ffffff;
+    text-indent: 27%;
+  }
+
   &__sr {
     position: absolute;
     width: 1px;
@@ -74,6 +87,15 @@
     font-weight: $fw-regular;
     line-height: 1.3;
     color: rgba(255, 255, 255, 0.5);
+  }
+
+  &__line {
+    margin-top: 6px;
+    font-family: $font-sans;
+    font-size: 12px;
+    font-weight: $fw-regular;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.72);
   }
 
   @media (prefers-reduced-motion: reduce) {

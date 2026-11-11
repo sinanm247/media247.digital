@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import AboutStrip from '../../AboutPage/AboutStrip/AboutStrip';
 import LineReveal from '../../Common/LineReveal/LineReveal';
 import { useInclineReveal } from '../../../Hooks/useInclineReveal';
@@ -35,7 +36,7 @@ export default function WorkGrid() {
 
   const cards = items.map((item) => ({
     ...item,
-    ...(media[item.id] || {}),
+    ...(media[item.media] || {}),
   }));
 
   return (
@@ -52,17 +53,19 @@ export default function WorkGrid() {
       <div className="work-grid__list">
         {cards.map((item) => (
           <article key={item.id} className="work-card">
-            <div className="work-card__well">
-              <CardMedia item={item} />
-            </div>
-            <div className="work-card__meta">
-              <span className="work-card__index">({item.index})</span>
-              <p className="work-card__copy">
-                <span className="work-card__name">{item.client}</span>
-                <span className="work-card__service">{item.service}</span>
-              </p>
-              <span className="work-card__year">© {year}</span>
-            </div>
+            <Link to={`/work/${item.slug}`} className="work-card__link">
+              <div className="work-card__well">
+                <CardMedia item={item} />
+              </div>
+              <div className="work-card__meta">
+                <span className="work-card__index">({item.index})</span>
+                <p className="work-card__copy">
+                  <span className="work-card__name">{item.client}</span>
+                  <span className="work-card__service">{item.service}</span>
+                </p>
+                <span className="work-card__year">© {year}</span>
+              </div>
+            </Link>
           </article>
         ))}
       </div>

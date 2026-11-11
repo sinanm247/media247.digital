@@ -10,7 +10,7 @@ const featureImage = THEME_ASSETS['theme-1'].images.image1;
 
 export default function AboutProcess() {
   const sectionRef = useRef(null);
-  const { sectionNum, label, statement, scopeLabel, steps } = SITE_CONTENT.aboutPage.process;
+  const { sectionNum, label, statement, note, closing, scopeLabel, steps } = SITE_CONTENT.aboutPage.process;
   useInclineReveal(sectionRef);
 
   return (
@@ -20,6 +20,7 @@ export default function AboutProcess() {
       <h2 id="about-process-title" className="about-process__statement">
         <LineReveal indent="27%">{statement}</LineReveal>
       </h2>
+      {note && <p className="about-process__note">{note}</p>}
 
       <figure className="about-process__media">
         <img
@@ -48,6 +49,7 @@ export default function AboutProcess() {
           </li>
         ))}
       </ol>
+      {closing && <p className="about-process__closing">{closing}</p>}
     </section>
   );
 }

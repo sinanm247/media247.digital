@@ -16,7 +16,7 @@ const PLUS_MARKS = [
 
 export default function AboutHero() {
   const sectionRef = useRef(null);
-  const { headline, label, captionLine1, captionLine2 } = SITE_CONTENT.aboutPage.hero;
+  const { headline, kicker, label, captionLine1, captionLine2 } = SITE_CONTENT.aboutPage.hero;
   const year = new Date().getFullYear();
 
   // Same drift as the home hero: sticky, then a short upward move
@@ -63,6 +63,7 @@ export default function AboutHero() {
           ))}
 
           <h1 id="about-hero-title" className="about-hero__title">
+            {kicker && <span className="about-hero__kicker">{kicker}</span>}
             {headline}
           </h1>
         </div>

@@ -41,15 +41,20 @@ import t1Image2 from '../assets/Theme-1/Images/Image-2.webp';
 import t1Logo      from '../assets/Theme-1/Logo/M247D-Logo.png';
 import t1LogoWhite from '../assets/Theme-1/Logo/M247D-Logo-White.png';
 
-// Portfolio — one image per service
-import t1PfContentCreation      from '../assets/Theme-1/Portfolio/Content-Creation-1.webp';
-import t1PfGoogleAds            from '../assets/Theme-1/Portfolio/Google-Ads-1.webp';
-import t1PfPerformanceMarketing from '../assets/Theme-1/Portfolio/Performance-Marketing-1.webp';
-import t1PfProgrammaticAds      from '../assets/Theme-1/Portfolio/Programmatic-Ads-1.webp';
-import t1PfSeo                  from '../assets/Theme-1/Portfolio/SEO-1.webp';
-import t1PfSocialMedia          from '../assets/Theme-1/Portfolio/Social-Media-1.webp';
-import t1PfWebsiteDev           from '../assets/Theme-1/Portfolio/Website-Development-1.webp';
-import t1PortfolioAll           from '../assets/Theme-1/Portfolio/Content-Creation-2.webp';
+// Portfolio — both images per service. Theme-2 uses the same files.
+import pfContent1 from '../assets/Theme-1/Portfolio/Content-Creation-1.webp';
+import pfContent2 from '../assets/Theme-1/Portfolio/Content-Creation-2.webp';
+import pfGoogle1 from '../assets/Theme-1/Portfolio/Google-Ads-1.webp';
+import pfGoogle2 from '../assets/Theme-1/Portfolio/Google-Ads-2.webp';
+import pfPerf1 from '../assets/Theme-1/Portfolio/Performance-Marketing-1.webp';
+import pfPerf2 from '../assets/Theme-1/Portfolio/Performance-Marketing-2.webp';
+import pfProg1 from '../assets/Theme-1/Portfolio/Programmatic-Ads-1.webp';
+import pfProg2 from '../assets/Theme-1/Portfolio/Programmatic-Ads-2.webp';
+import pfSeo1 from '../assets/Theme-1/Portfolio/SEO-1.webp';
+import pfSeo2 from '../assets/Theme-1/Portfolio/SEO-2.webp';
+import pfSocial1 from '../assets/Theme-1/Portfolio/Social-Media-1.webp';
+import pfWeb1 from '../assets/Theme-1/Portfolio/Website-Development-1.webp';
+import pfWeb2 from '../assets/Theme-1/Portfolio/Website-Development-2.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Theme-2 Assets
@@ -94,8 +99,23 @@ import t2Image3 from '../assets/Theme-2/Images/Image-1-1.webp';
 import t2Logo      from '../assets/Theme-2/Logo/M247D-Logo.png';
 import t2LogoWhite from '../assets/Theme-2/Logo/M247D-Logo-White.png';
 
-// Portfolio — Theme-2 shares the same work images as Theme-1
 import t2PortfolioAll from '../assets/Theme-2/Portfolio/Portfolio-All.webp';
+
+const WORK_PORTFOLIO = {
+  'content-creation-1':      { src: pfContent1, type: 'image' },
+  'content-creation-2':      { src: pfContent2, type: 'image' },
+  'google-ads-1':            { src: pfGoogle1,  type: 'image' },
+  'google-ads-2':            { src: pfGoogle2,  type: 'image' },
+  'performance-marketing-1': { src: pfPerf1,    type: 'image' },
+  'performance-marketing-2': { src: pfPerf2,    type: 'image' },
+  'programmatic-ads-1':      { src: pfProg1,    type: 'image' },
+  'programmatic-ads-2':      { src: pfProg2,    type: 'image' },
+  'seo-1':                   { src: pfSeo1,     type: 'image' },
+  'seo-2':                   { src: pfSeo2,     type: 'image' },
+  'social-media-1':          { src: pfSocial1,  type: 'image' },
+  'website-development-1':   { src: pfWeb1,     type: 'image' },
+  'website-development-2':   { src: pfWeb2,     type: 'image' },
+};
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Structured export — keyed by theme id
@@ -141,16 +161,9 @@ export const THEME_ASSETS = {
       white: t1LogoWhite,
     },
 
-    // Keyed by portfolio item id (matches siteContent.js portfolio item ids)
     portfolio: {
-      'content-creation':        { src: t1PfContentCreation,      type: 'image' },
-      'google-ads':              { src: t1PfGoogleAds,            type: 'image' },
-      'performance-marketing':   { src: t1PfPerformanceMarketing, type: 'image' },
-      'programmatic-ads':        { src: t1PfProgrammaticAds,      type: 'image' },
-      'seo':                     { src: t1PfSeo,                  type: 'image' },
-      'social-media-management': { src: t1PfSocialMedia,          type: 'image' },
-      'website-development':     { src: t1PfWebsiteDev,           type: 'image' },
-      all:                       t1PortfolioAll,
+      ...WORK_PORTFOLIO,
+      all: pfSocial1,
     },
   },
 
@@ -192,16 +205,9 @@ export const THEME_ASSETS = {
       white: t2LogoWhite,
     },
 
-    // Theme-2 uses the same work images (portfolio = actual client work, not theme-specific)
     portfolio: {
-      'content-creation':        { src: t1PfContentCreation,      type: 'image' },
-      'google-ads':              { src: t1PfGoogleAds,            type: 'image' },
-      'performance-marketing':   { src: t1PfPerformanceMarketing, type: 'image' },
-      'programmatic-ads':        { src: t1PfProgrammaticAds,      type: 'image' },
-      'seo':                     { src: t1PfSeo,                  type: 'image' },
-      'social-media-management': { src: t1PfSocialMedia,          type: 'image' },
-      'website-development':     { src: t1PfWebsiteDev,           type: 'image' },
-      all:                       t2PortfolioAll,
+      ...WORK_PORTFOLIO,
+      all: t2PortfolioAll,
     },
   },
 };

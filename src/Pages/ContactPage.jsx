@@ -23,7 +23,7 @@ export default function ContactPage() {
     <>
       <Seo
         title="Contact | Media247 Digital"
-        description="Tell Media247 Digital the job. The reply comes from contact@media247.digital."
+        description="Looking for a digital marketing agency that focuses on real business results? Tell Media247 Digital your goals. Dubai, UAE."
         path="/contact"
       />
       <main>

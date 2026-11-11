@@ -114,7 +114,7 @@ export default function HomePortfolio() {
   // Merge text content from siteContent with src/type from themePortfolio
   const portfolioItems = portfolio.items.map((item) => ({
     ...item,
-    ...(themePortfolio[item.id] || {}),
+    ...(themePortfolio[item.media] || {}),
   }));
 
   const portfolioAll = themePortfolio.all;
@@ -145,6 +145,9 @@ export default function HomePortfolio() {
             <span className="home-portfolio__display-line1">{portfolio.displayLine1}</span>
             <span className="home-portfolio__display-line2">{portfolio.displayLine2}</span>
           </div>
+          {portfolio.heading && (
+            <h2 className="home-portfolio__heading">{portfolio.heading}</h2>
+          )}
           {portfolio.description && (
             <p className="home-portfolio__description">{portfolio.description}</p>
           )}
@@ -156,9 +159,13 @@ export default function HomePortfolio() {
 
         {/* Portfolio items list */}
         <div className="home-portfolio__list" id="portfolio-heading">
-          {portfolioItems.map((item) => (
-            <article key={item.id} className="home-portfolio__item">
-              <div className="home-portfolio__card">
+          {portfolioItems.map((item, i) => (
+            <article
+              key={item.id}
+              className="home-portfolio__item"
+              style={{ top: `${60 + Math.min(i, 10) * 14}px`, zIndex: i + 1 }}
+            >
+              <Link to={`/work/${item.slug}`} className="home-portfolio__card">
                 <div className="portfolio-item__media-wrap">
                   <PortfolioMedia item={item} />
                 </div>
@@ -170,10 +177,13 @@ export default function HomePortfolio() {
                       {item.client}
                       <em className="portfolio-item__industry"> — {item.industry}</em>
                     </span>
+                    {item.result && (
+                      <span className="portfolio-item__result">{item.result}</span>
+                    )}
                   </div>
                   <span className="portfolio-item__year">© {new Date().getFullYear()}</span>
                 </div>
-              </div>
+              </Link>
             </article>
           ))}
         </div>
@@ -192,7 +202,7 @@ export default function HomePortfolio() {
               </div>
               <div className="home-portfolio__see-all-label">
                 <span>See all</span>
-                <strong>({portfolio.seeAllCount})</strong>
+                <strong>({String(portfolio.items.length).padStart(2, '0')})</strong>
               </div>
             </Link>
           </aside>

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { NAV_LINKS } from '../../../Datasets/navigation';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import './Footer.scss';
@@ -7,9 +7,10 @@ import './Footer.scss';
 const CROSS_POSITIONS = ['33%', '55%', '77%'];
 
 export default function Footer() {
-  const { tagline, email, cta, ctaPath, wordmarkA, wordmarkB } = SITE_CONTENT.footer;
+  const { tagline, place, email, cta, ctaPath, wordmarkA, wordmarkB } = SITE_CONTENT.footer;
   const year = new Date().getFullYear();
   const footerRef = useRef(null);
+  const onHome = useLocation().pathname === '/';
 
   // Diagonal reveal — white curtain lifts off dark Footer, same as Services over Portfolio.
   useEffect(() => {
@@ -30,7 +31,7 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer ref={footerRef} className="site-footer">
+    <footer ref={footerRef} className={`site-footer${onHome ? ' site-footer--on-dark' : ''}`}>
 
       {/* ── Main content row ─────────────────────────────────────────────── */}
       <div className="site-footer__main">
@@ -38,6 +39,7 @@ export default function Footer() {
         {/* Left: contact block */}
         <div className="site-footer__contact">
           <p className="site-footer__tagline">{tagline}</p>
+          {place && <p className="site-footer__place">{place}</p>}
 
           <a
             href={`mailto:${email}`}

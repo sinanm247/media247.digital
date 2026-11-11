@@ -12,7 +12,7 @@ export default function ServicesList() {
   const sectionRef = useRef(null);
   const { theme } = useServicesTheme();
   const images = THEME_ASSETS[theme].services;
-  const { introBold, introFade, list } = SITE_CONTENT.services;
+  const { pageIntroBold, pageIntroFade, list } = SITE_CONTENT.services;
   const [active, setActive] = useState(0);
   useInclineReveal(sectionRef);
 
@@ -51,8 +51,8 @@ export default function ServicesList() {
       <div className="services-list__lead">
         <h2 id="services-list-heading" className="services-list__statement">
           <LineReveal indent="27%">
-            <span>{introBold} </span>
-            <span className="is-fade">{introFade}</span>
+            <span>{pageIntroBold} </span>
+            <span className="is-fade">{pageIntroFade}</span>
           </LineReveal>
         </h2>
       </div>
@@ -69,10 +69,23 @@ export default function ServicesList() {
               <img src={images[item.id]} alt="" />
             </div>
             <div className="services-list__copy">
-              <h3 className="services-list__title">{item.title}</h3>
+              <h3 className="services-list__title">
+                {item.pageTitle || item.title}
+                {item.titleNote && (
+                  <span className="services-list__title-note">{item.titleNote}</span>
+                )}
+              </h3>
               <div className="services-list__detail">
                 <p className="services-list__subtitle">{item.subtitle}</p>
                 <p className="services-list__desc">{item.description}</p>
+                {item.note && <p className="services-list__note">{item.note}</p>}
+                {item.scope && (
+                  <ul className="services-list__scope">
+                    {item.scope.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
           </article>

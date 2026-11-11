@@ -219,6 +219,16 @@
   }
 
   // ── Client logos marquee ──────────────────────────────────────────────────
+  &__logos-label {
+    margin: 0;
+    padding: clamp(28px, 4vw, 40px) $page-gutter 0;
+    font-family: $font-sans;
+    font-size: 0.95rem;
+    font-weight: $fw-regular;
+    line-height: 1.4;
+    color: $grey-700;
+  }
+
   &__marquee {
     border-top: 1px solid $grey-200;
     overflow: hidden;

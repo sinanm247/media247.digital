@@ -6,13 +6,15 @@ import HomeServices from '../Components/HomePage/HomeServices/HomeServices';
 import HomeCta from '../Components/HomePage/HomeCta/HomeCta';
 import HomeStats from '../Components/HomePage/HomeStats/HomeStats';
 import ContactForm from '../Components/ContactPage/ContactForm/ContactForm';
+import AboutFaq from '../Components/AboutPage/AboutFaq/AboutFaq';
+import { SITE_CONTENT } from '../Datasets/siteContent';
 
 export default function HomePage() {
   return (
     <>
       <Seo
-        title="Media247 Digital | Data-Driven Digital Marketing Agency"
-        description="Media247 Digital is a leading digital marketing agency specialising in performance marketing, social media, content creation, SEO, programmatic ads, and website development."
+        title="Digital Marketing Agency Dubai | Media247 Digital"
+        description="Dubai digital marketing agency for SEO, social media, paid media, content and websites. A real number in 60–90 days, or we tell you to walk."
         path="/"
       />
       <main>
@@ -22,6 +24,12 @@ export default function HomePage() {
         <HomeServices />
         <HomeStats />
         <HomeCta />
+        <AboutFaq
+          curtain="#ffffff"
+          sectionNum="05"
+          label="Questions"
+          items={SITE_CONTENT.homeFaq}
+        />
         <ContactForm withNav={false} />
       </main>
     </>

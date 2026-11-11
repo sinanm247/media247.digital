@@ -48,6 +48,12 @@
 .work-card {
   min-width: 0;
 
+  &__link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
   &__well {
     position: relative;
     aspect-ratio: 691 / 430;

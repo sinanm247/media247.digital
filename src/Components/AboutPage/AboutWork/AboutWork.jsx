@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import AboutStrip from '../AboutStrip/AboutStrip';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import './AboutWork.scss';
@@ -15,11 +16,13 @@ export default function AboutWork() {
 
       <ol className="about-work__list">
         {items.map((item) => (
-          <li key={item.id} className="about-work__row">
-            <span className="about-work__index">{item.index}</span>
-            <span className="about-work__client">{item.client}</span>
-            <span className="about-work__service">{item.service}</span>
-            <span className="about-work__industry">{item.industry}</span>
+          <li key={item.id} className="about-work__item">
+            <Link to={`/work/${item.slug}`} className="about-work__row">
+              <span className="about-work__index">{item.index}</span>
+              <span className="about-work__client">{item.client}</span>
+              <span className="about-work__service">{item.service}</span>
+              <span className="about-work__industry">{item.industry}</span>
+            </Link>
           </li>
         ))}
       </ol>
