@@ -25,6 +25,8 @@
   display: block;
   overflow: hidden;
   text-indent: 0;
+  // The mask is this line box. A line-height of 1 cuts g, y, p and q.
+  line-height: 1.15;
 }
 
 .line-reveal__line:first-child {

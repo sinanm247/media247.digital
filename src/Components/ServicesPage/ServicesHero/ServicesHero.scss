@@ -61,12 +61,13 @@
     font-size: clamp(2.15rem, 4.6vw, 68px);
     font-weight: $fw-medium;
     letter-spacing: -0.03em;
-    line-height: 0.92;
+    line-height: 1.15;
     color: #ffffff;
   }
 
   &__line {
     display: block;
+    line-height: 1.15;
   }
 
   &__count {

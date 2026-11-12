@@ -112,10 +112,13 @@ export default function HomePortfolio() {
   }, []);
 
   // Merge text content from siteContent with src/type from themePortfolio
-  const portfolioItems = portfolio.items.map((item) => ({
-    ...item,
-    ...(themePortfolio[item.media] || {}),
-  }));
+  const portfolioItems = portfolio.items
+    .filter((item) => item.featured)
+    .map((item, i) => ({
+      ...item,
+      index: String(i + 1).padStart(2, '0'),
+      ...(themePortfolio[item.media] || {}),
+    }));
 
   const portfolioAll = themePortfolio.all;
 
@@ -159,12 +162,8 @@ export default function HomePortfolio() {
 
         {/* Portfolio items list */}
         <div className="home-portfolio__list" id="portfolio-heading">
-          {portfolioItems.map((item, i) => (
-            <article
-              key={item.id}
-              className="home-portfolio__item"
-              style={{ top: `${60 + Math.min(i, 10) * 14}px`, zIndex: i + 1 }}
-            >
+          {portfolioItems.map((item) => (
+            <article key={item.id} className="home-portfolio__item">
               <Link to={`/work/${item.slug}`} className="home-portfolio__card">
                 <div className="portfolio-item__media-wrap">
                   <PortfolioMedia item={item} />
