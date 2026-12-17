@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 import Navbar from '../../Common/Navbar/Navbar';
 import { enterStyle } from '../../Common/Entrance/enterStyle';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
+import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import './ServicesHero.scss';
 
-const banner = THEME_ASSETS['theme-1'].banners.banner2;
+const banner = SITE_ASSETS.banners.banner2;
 
 export default function ServicesHero() {
   const sectionRef = useRef(null);

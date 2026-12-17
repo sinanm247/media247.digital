@@ -3,7 +3,7 @@ import Navbar from '../../Common/Navbar/Navbar';
 import { enterStyle } from '../../Common/Entrance/enterStyle';
 import { attachHeroRipple } from './heroRipple';
 import { useSectionTheme } from '../../../Context/SectionThemeContext';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
+import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import './HomeHero.scss';
 
@@ -21,7 +21,7 @@ const CROSS_POSITIONS = [
   { top: '64%', left: '44%' },
 ];
 
-const assets = THEME_ASSETS['theme-1'];
+const heroBanner = SITE_ASSETS.banners.banner1;
 const { eyebrow, cta, tags: SERVICE_TAGS } = SITE_CONTENT.hero;
 
 export default function HomeHero() {
@@ -69,7 +69,7 @@ export default function HomeHero() {
     const image = section.querySelector('.home-hero__bg-img');
     const canvas = section.querySelector('.home-hero__ripple');
     return attachHeroRipple(section, image, canvas);
-  }, []);
+  }, [heroBanner]);
 
   const headlineWords = SITE_CONTENT.hero.headline.split(' ');
   const headlineLast = headlineWords.pop();
@@ -90,7 +90,7 @@ export default function HomeHero() {
       <div className="home-hero__bg" aria-hidden="true">
         <div className="home-hero__bg-frame enter-media">
           <img
-            src={assets.heroBanner}
+            src={heroBanner}
             alt=""
             className="home-hero__bg-img"
             loading="eager"

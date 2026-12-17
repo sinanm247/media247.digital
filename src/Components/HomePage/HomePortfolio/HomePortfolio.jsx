@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useSectionTheme } from '../../../Context/SectionThemeContext';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
+import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
+import { industryLabel } from '../../../Datasets/portfolio';
+import { PORTFOLIO } from '../../../Datasets/portfolioAssets';
 import './HomePortfolio.scss';
 
 const PORTFOLIO_THEME = {
@@ -15,25 +17,55 @@ const PORTFOLIO_THEME = {
 const { portfolio } = SITE_CONTENT;
 
 function PortfolioMedia({ item }) {
-  if (item.type === 'video') {
+  const videoRef = useRef(null);
+  const media = item.coverMedia;
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || media?.type !== 'video') return undefined;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.volume = 0;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.muted = true;
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [media?.src, media?.type]);
+
+  if (!media) return null;
+
+  if (media.type === 'video') {
     return (
       <video
+        ref={videoRef}
         className="portfolio-item__media"
-        src={item.src}
-        autoPlay
+        src={media.src}
+        poster={media.poster}
         muted
+        defaultMuted
         loop
         playsInline
         preload="metadata"
-        aria-label={`${item.service} — ${item.client}`}
+        aria-label={`${item.client} video`}
       />
     );
   }
   return (
     <img
       className="portfolio-item__media"
-      src={item.src}
-      alt={`${item.service} for ${item.client}`}
+      src={media.src}
+      alt={`${item.client} creative`}
       loading="lazy"
       decoding="async"
     />
@@ -43,7 +75,7 @@ function PortfolioMedia({ item }) {
 export default function HomePortfolio() {
   const sectionRef = useRef(null);
   const { setSectionTheme } = useSectionTheme();
-  const themePortfolio = THEME_ASSETS['theme-1'].portfolio;
+  const themePortfolio = SITE_ASSETS.portfolio;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -111,14 +143,9 @@ export default function HomePortfolio() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Merge text content from siteContent with src/type from themePortfolio
-  const portfolioItems = portfolio.items
+  const portfolioItems = PORTFOLIO
     .filter((item) => item.featured)
-    .map((item, i) => ({
-      ...item,
-      index: String(i + 1).padStart(2, '0'),
-      ...(themePortfolio[item.media] || {}),
-    }));
+    .map((item, i) => ({ ...item, index: String(i + 1).padStart(2, '0') }));
 
   const portfolioAll = themePortfolio.all;
 
@@ -163,7 +190,7 @@ export default function HomePortfolio() {
         {/* Portfolio items list */}
         <div className="home-portfolio__list" id="portfolio-heading">
           {portfolioItems.map((item) => (
-            <article key={item.id} className="home-portfolio__item">
+            <article key={item.slug} className="home-portfolio__item">
               <Link to={`/work/${item.slug}`} className="home-portfolio__card">
                 <div className="portfolio-item__media-wrap">
                   <PortfolioMedia item={item} />
@@ -171,13 +198,13 @@ export default function HomePortfolio() {
                 <div className="portfolio-item__meta">
                   <span className="portfolio-item__index">{item.index}</span>
                   <div className="portfolio-item__info">
-                    <span className="portfolio-item__service">{item.service}</span>
+                    <span className="portfolio-item__service">{item.services.join(', ')}</span>
                     <span className="portfolio-item__client">
                       {item.client}
-                      <em className="portfolio-item__industry"> — {item.industry}</em>
+                      <em className="portfolio-item__industry"> — {industryLabel(item.industry)}</em>
                     </span>
-                    {item.result && (
-                      <span className="portfolio-item__result">{item.result}</span>
+                    {item.headline && (
+                      <span className="portfolio-item__result">{item.headline}</span>
                     )}
                   </div>
                   <span className="portfolio-item__year">© {new Date().getFullYear()}</span>
@@ -201,7 +228,7 @@ export default function HomePortfolio() {
               </div>
               <div className="home-portfolio__see-all-label">
                 <span>See all</span>
-                <strong>({String(portfolio.items.length).padStart(2, '0')})</strong>
+                <strong>({String(PORTFOLIO.length).padStart(2, '0')})</strong>
               </div>
             </Link>
           </aside>

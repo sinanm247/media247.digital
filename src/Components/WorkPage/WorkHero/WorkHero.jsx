@@ -1,16 +1,17 @@
 import { useEffect, useRef } from 'react';
 import Navbar from '../../Common/Navbar/Navbar';
 import { enterStyle } from '../../Common/Entrance/enterStyle';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
+import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
+import { PORTFOLIO } from '../../../Datasets/portfolioAssets';
 import './WorkHero.scss';
 
-const banner = THEME_ASSETS['theme-2'].banners.banner2;
+const banner = SITE_ASSETS.banners.work;
 
 export default function WorkHero() {
   const sectionRef = useRef(null);
-  const { description, items } = SITE_CONTENT.portfolio;
-  const count = String(items.length).padStart(2, '0');
+  const { description } = SITE_CONTENT.portfolio;
+  const count = String(PORTFOLIO.length).padStart(2, '0');
 
   useEffect(() => {
     const section = sectionRef.current;

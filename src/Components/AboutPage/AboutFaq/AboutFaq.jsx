@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import AboutStrip from '../AboutStrip/AboutStrip';
 import { useInclineReveal } from '../../../Hooks/useInclineReveal';
-import { useTheme } from '../../../Context/ThemeContext';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
+import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import './AboutFaq.scss';
 
@@ -12,9 +11,8 @@ export default function AboutFaq({ curtain = '#111111', sectionNum, label, items
   const items = itemsOverride || faq.items;
   const stripIndex = sectionNum || faq.sectionNum;
   const stripLabel = label || faq.label;
-  const { theme } = useTheme();
-  const videoSrc = THEME_ASSETS[theme].banners.video;
-  const showreelImage = THEME_ASSETS['theme-2'].heroBanner;
+  const videoSrc = SITE_ASSETS.banners.video;
+  const showreelImage = SITE_ASSETS.banners.faq;
   const sectionRef = useRef(null);
   const dialogRef = useRef(null);
   const [openId, setOpenId] = useState(null);

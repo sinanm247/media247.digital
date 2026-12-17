@@ -1,0 +1,161 @@
+@use '../../../Styles/variables' as *;
+@use '../../../Styles/mixins' as *;
+
+.work-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: $z-overlay;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 88px 40px;
+  background: rgba(8, 8, 8, 0.94);
+  animation: work-lightbox-in 0.25s ease both;
+
+  &__top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+    font-family: $font-sans;
+    font-size: 13px;
+    font-weight: $fw-medium;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  &__close {
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    color: $white;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease;
+
+    &:hover {
+      border-color: $primary;
+      background: $primary;
+    }
+  }
+
+  &__stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    animation: work-lightbox-stage 0.3s ease both;
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 160px);
+      border-radius: 10px;
+      background: #000000;
+    }
+
+    &.is-portrait video {
+      height: calc(100vh - 160px);
+      aspect-ratio: 9 / 16;
+    }
+
+    &.is-landscape video {
+      width: min(1200px, 100%);
+      aspect-ratio: 16 / 9;
+      height: auto;
+    }
+
+    figcaption {
+      font-family: $font-sans;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      color: rgba(255, 255, 255, 0.75);
+      text-align: center;
+    }
+  }
+
+  &__nav {
+    position: absolute;
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background: transparent;
+    font-size: 18px;
+    color: $white;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background 0.25s ease, border-color 0.25s ease;
+
+    &:hover {
+      border-color: $primary;
+      background: $primary;
+    }
+
+    &.is-prev {
+      left: 24px;
+    }
+
+    &.is-next {
+      right: 24px;
+    }
+  }
+
+  @include respond-below(md) {
+    padding: 64px 12px 100px;
+
+    &__top {
+      padding: 14px 16px;
+    }
+
+    &__nav {
+      top: auto;
+      bottom: 20px;
+      transform: none;
+
+      &.is-prev {
+        left: calc(50% - 56px);
+      }
+
+      &.is-next {
+        right: calc(50% - 56px);
+      }
+    }
+
+    &__stage.is-portrait video {
+      height: auto;
+      max-height: calc(100vh - 180px);
+      width: 100%;
+    }
+  }
+}
+
+@keyframes work-lightbox-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes work-lightbox-stage {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

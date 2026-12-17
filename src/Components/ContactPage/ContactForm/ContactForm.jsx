@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import Navbar from '../../Common/Navbar/Navbar';
 import { enterStyle } from '../../Common/Entrance/enterStyle';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
+import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import './ContactForm.scss';
 
-const photo = THEME_ASSETS['theme-1'].images.image2;
+const photo = SITE_ASSETS.images.image2;
 
 const EMPTY = {
   firstName: '',

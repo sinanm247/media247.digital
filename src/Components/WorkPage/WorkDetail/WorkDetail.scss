@@ -7,14 +7,24 @@
   padding-bottom: clamp(48px, 7vw, 88px);
 
   &__header,
-  &__gallery,
-  &__body,
+  &__stats,
+  &__case,
+  &__extra,
+  &__related,
   &__pager {
     @include page-gutter;
   }
 
+  // ── Header ──────────────────────────────────────────────────────────────
   &__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 32px;
     padding-top: clamp(12px, 2vw, 28px);
+  }
+
+  &__intro {
     max-width: 980px;
   }
 
@@ -48,6 +58,15 @@
     font-weight: $fw-medium;
     letter-spacing: -0.01em;
     color: $grey-500;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        color: $primary;
+      }
+    }
   }
 
   &__title {
@@ -71,62 +90,567 @@
     color: $text;
   }
 
-  &__gallery {
+  &__services {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: clamp(28px, 4vw, 48px);
-  }
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
 
-  &__figure {
-    margin: 0;
-    border-radius: 18px;
-    overflow: hidden;
-    background: #ececec;
-
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 78vh;
-      object-fit: contain;
-      object-position: center;
-    }
-  }
-
-  &__body {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 48px;
-    margin-top: clamp(28px, 4vw, 48px);
-    padding-top: 28px;
-    border-top: 1px solid $grey-200;
-  }
-
-  &__block {
-    min-width: 0;
-
-    h2 {
-      margin: 0 0 12px;
+    li {
+      padding: 7px 13px;
+      border: 1px solid $grey-200;
+      border-radius: 999px;
       font-family: $font-sans;
       font-size: 13px;
       font-weight: $fw-medium;
-      letter-spacing: 0.04em;
+      letter-spacing: -0.01em;
+      color: $grey-700;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(180px, 18vw, 260px);
+    aspect-ratio: 2 / 1;
+    padding: 18px 22px;
+    border: 1px solid $grey-200;
+    border-radius: 18px;
+    background: $grey-100;
+
+    img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    span {
+      font-family: $font-sans;
+      font-size: 20px;
+      font-weight: $fw-medium;
+      letter-spacing: -0.02em;
+      text-align: center;
+      color: $heading;
+    }
+  }
+
+  // ── Stats ───────────────────────────────────────────────────────────────
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: clamp(28px, 4vw, 48px) 0 0;
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 22px 22px;
+    border-radius: 18px;
+    background: $grey-100;
+
+    dd {
+      margin: 0;
+      font-family: $font-sans;
+      font-size: clamp(2rem, 3.6vw, 52px);
+      font-weight: $fw-medium;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      color: $heading;
+    }
+
+    dt {
+      font-family: $font-sans;
+      font-size: 13px;
+      font-weight: $fw-medium;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
       color: $grey-500;
     }
 
+    &:first-child dd {
+      color: $primary;
+    }
+  }
+  // ── Shared media ────────────────────────────────────────────────────────
+  &__label {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 0 0 16px;
+    font-family: $font-sans;
+    font-size: 13px;
+    font-weight: $fw-medium;
+    letter-spacing: 0.04em;
+    color: $grey-500;
+
+    sup {
+      font-size: 10px;
+      color: $primary;
+    }
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    margin-top: 10px;
+    font-family: $font-sans;
+    font-size: 13px;
+    font-weight: $fw-medium;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    color: $grey-700;
+  }
+
+  figure > button {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: #1c1c1c;
+    cursor: zoom-in;
+
+    :where(img, video) {
+      display: block;
+      width: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    :where(img) {
+      height: auto;
+    }
+
+    &:hover :where(img, video) {
+      transform: scale(1.025);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 3px;
+    }
+  }
+
+  &__video {
+    object-fit: cover;
+    background: #111111;
+
+    &.is-portrait {
+      aspect-ratio: 9 / 16;
+    }
+
+    &.is-landscape {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  &__sound {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    font-family: $font-sans;
+    font-size: 12px;
+    font-weight: $fw-medium;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: $black;
+    opacity: 0;
+    transform: translate(-50%, 6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+
+    figure > button:hover &,
+    figure > button:focus-visible & {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  // ── Case study ──────────────────────────────────────────────────────────
+  &__case {
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+
+  &__case-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 420px);
+    align-items: end;
+    gap: 24px 48px;
+    padding-top: 22px;
+    border-top: 1px solid $grey-200;
+
+    .work-detail__label {
+      margin-bottom: 10px;
+    }
+  }
+
+  &__objective {
+    margin: 0;
+    font-family: $font-sans;
+    font-size: clamp(2rem, 4.2vw, 60px);
+    font-weight: $fw-medium;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    color: $heading;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  &__case-meta {
+    margin: 0;
+
+    div {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid $grey-200;
+    }
+
+    dt,
+    dd {
+      margin: 0;
+      font-family: $font-sans;
+      font-size: 13px;
+      font-weight: $fw-medium;
+      line-height: 1.45;
+    }
+
+    dt {
+      color: $grey-500;
+    }
+
+    dd {
+      color: $heading;
+    }
+  }
+
+  // Featured and more creatives sit on one shared stage. Sideways scroll when needed.
+  &__showreel {
+    --reel-h: clamp(340px, 36vw, 540px);
+    margin-top: clamp(24px, 3vw, 36px);
+    border-radius: 28px;
+    background:
+      radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1.2px) 0 0 / 18px 18px,
+      #f4f4f2;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: $grey-500 transparent;
+  }
+
+  &__showreel-track {
+    display: flex;
+    align-items: flex-start;
+    justify-content: safe center;
+    gap: clamp(20px, 3vw, 44px);
+    width: max-content;
+    min-width: 100%;
+    padding: clamp(32px, 4vw, 56px) clamp(24px, 4vw, 56px) clamp(24px, 3vw, 40px);
+
+    figcaption {
+      max-width: 260px;
+      margin-top: 14px;
+      text-align: center;
+    }
+  }
+
+  // Reels sit inside the phone mockup; the screen box matches the transparent area of Phone-Frame.
+  &__phone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  &__phone-body {
+    // Video sits slightly under the Phone-Frame-New lip so edges stay covered.
+    --screen-top: 1.2%;
+    --screen-right: 8.85%;
+    --screen-bottom: 1.4%;
+    --screen-left: 8.75%;
+    position: relative;
+    height: var(--reel-h);
+    aspect-ratio: 1080 / 1920;
+    filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.18));
+
+    &[class] > button {
+      position: absolute;
+      top: var(--screen-top);
+      right: var(--screen-right);
+      bottom: var(--screen-bottom);
+      left: var(--screen-left);
+      width: auto;
+      height: auto;
+      border-radius: 15% / 7%;
+      background: transparent;
+      overflow: hidden;
+
+      > img,
+      > video,
+      .work-detail__video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        border-radius: inherit;
+        object-fit: cover;
+        object-position: center;
+        aspect-ratio: unset;
+      }
+    }
+
+    // Images that already include a phone stay the same outer size, without a second frame.
+    &.is-preframed {
+      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.14));
+
+      &[class] > button {
+        inset: 0;
+        border-radius: 0;
+        background: transparent;
+
+        > img {
+          object-fit: contain;
+          object-position: center;
+        }
+      }
+    }
+  }
+
+  &__phone-frame {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &__shot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 0 auto;
+    align-self: center;
+
+    &[class] > button {
+      width: auto;
+      height: calc(var(--reel-h) * 0.8);
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.35);
+
+      > img,
+      > video {
+        width: auto;
+        height: 100%;
+      }
+    }
+
+    &.is-landscape[class] > button {
+      height: calc(var(--reel-h) * 0.62);
+    }
+  }
+
+  &__columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px clamp(24px, 4vw, 64px);
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+
+  &__column {
+    min-width: 0;
+    padding-top: 18px;
+    border-top: 2px solid $heading;
+
+    h3 {
+      margin: 0 0 16px;
+      font-family: $font-sans;
+      font-size: clamp(1.4rem, 2vw, 30px);
+      font-weight: $fw-medium;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: $heading;
+    }
+
     ul {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       margin: 0;
       padding: 0;
       list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
 
     li {
       position: relative;
-      padding-left: 14px;
+      padding-left: 18px;
+      font-family: $font-sans;
+      font-size: 15px;
+      line-height: 1.55;
+      color: $grey-700;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.72em;
+        width: 8px;
+        height: 2px;
+        background: $primary;
+      }
+    }
+  }
+
+  &__step {
+    display: block;
+    margin-bottom: 18px;
+    font-family: $font-sans;
+    font-size: 13px;
+    font-weight: $fw-medium;
+    color: $primary;
+  }
+
+  &__quote {
+    margin: 0;
+    font-family: $font-sans;
+    font-size: clamp(1.15rem, 1.5vw, 22px);
+    font-weight: $fw-medium;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: $heading;
+  }
+
+  // ── Extra work (more creatives, website, branding) ─────────────────────
+  &__extra {
+    margin-top: clamp(48px, 6vw, 88px);
+    padding-top: 22px;
+    border-top: 1px solid $grey-200;
+  }
+
+  &__extra-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  &__extra-title {
+    margin: 0;
+    font-family: $font-sans;
+    font-size: clamp(1.6rem, 2.8vw, 40px);
+    font-weight: $fw-medium;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: $heading;
+
+    sup {
+      margin-left: 2px;
+      font-size: 13px;
+      letter-spacing: 0;
+      vertical-align: super;
+      color: $primary;
+    }
+  }
+
+  &__site-link {
+    font-family: $font-sans;
+    font-size: 14px;
+    font-weight: $fw-medium;
+    letter-spacing: -0.01em;
+    color: $grey-700;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &::after {
+      content: ' ↗';
+    }
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  &__screens {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+    margin-top: clamp(20px, 2.6vw, 32px);
+
+    &.is-single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__website-compact {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+    align-items: center;
+    gap: clamp(24px, 3vw, 40px);
+    margin-top: clamp(20px, 2.6vw, 32px);
+    padding: clamp(22px, 2.8vw, 36px);
+    border-radius: 24px;
+    background: $grey-100;
+
+    // Tall phone mocks (e.g. Instagram grid) — keep them reel-height, not full column height.
+    &.is-phone {
+      grid-template-columns: minmax(0, 0.7fr) minmax(240px, 1fr);
+      justify-items: center;
+
+      .work-detail__phone {
+        --reel-h: clamp(300px, 32vw, 460px);
+      }
+
+      .work-detail__website-note {
+        justify-self: stretch;
+      }
+    }
+
+    // Odd service blocks: notes left, image right.
+    &.is-flipped {
+      grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.15fr);
+
+      .work-detail__screen {
+        order: 2;
+      }
+
+      .work-detail__phone {
+        order: 2;
+      }
+
+      .work-detail__website-note {
+        order: 1;
+      }
+
+      &.is-phone {
+        grid-template-columns: minmax(240px, 1fr) minmax(0, 0.7fr);
+      }
+    }
+  }
+
+  &__website-note {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    p {
+      margin: 0;
+      padding-left: 16px;
+      position: relative;
       font-family: $font-sans;
       font-size: 15px;
       line-height: 1.5;
@@ -136,63 +660,76 @@
         content: '';
         position: absolute;
         left: 0;
-        top: 0.55em;
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
+        top: 0.65em;
+        width: 8px;
+        height: 2px;
         background: $primary;
+      }
+    }
+
+    .work-detail__site-link {
+      margin-top: 8px;
+      align-self: flex-start;
+    }
+  }
+
+  &__screen > button {
+    border: 1px solid $grey-200;
+    border-radius: 18px;
+    background: $grey-100;
+  }
+
+  &__website-compact .work-detail__screen > button {
+    border-color: transparent;
+    background: #ffffff;
+    box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.35);
+  }
+
+  // ── Related ─────────────────────────────────────────────────────────────
+  &__related {
+    margin-top: clamp(48px, 6vw, 88px);
+    padding-top: 18px;
+    border-top: 1px solid $grey-200;
+  }
+
+  &__related-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+
+    h2 {
+      margin: 0;
+      font-family: $font-sans;
+      font-size: clamp(1.5rem, 2.6vw, 36px);
+      font-weight: $fw-medium;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: $heading;
+    }
+
+    a {
+      font-family: $font-sans;
+      font-size: 13px;
+      font-weight: $fw-medium;
+      color: $grey-700;
+      text-decoration: none;
+      white-space: nowrap;
+
+      &:hover {
+        color: $primary;
       }
     }
   }
 
-  &__specs {
-    grid-column: 1 / -1;
+  &__related-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    margin: 0;
-
-    dt {
-      margin-bottom: 6px;
-      font-family: $font-sans;
-      font-size: 13px;
-      font-weight: $fw-medium;
-      letter-spacing: 0.04em;
-      color: $grey-500;
-    }
-
-    dd {
-      margin: 0;
-      font-family: $font-sans;
-      font-size: 15px;
-      line-height: 1.4;
-      color: $heading;
-    }
+    gap: 12px;
   }
 
-  &__takeaway {
-    grid-column: 1 / -1;
-    margin: 0;
-    padding-top: 18px;
-    border-top: 1px solid $grey-200;
-    max-width: 68ch;
-    font-family: $font-sans;
-    font-size: 18px;
-    font-weight: $fw-medium;
-    line-height: 1.4;
-    letter-spacing: -0.02em;
-    color: $heading;
-
-    span {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: $fw-medium;
-      letter-spacing: 0.04em;
-      color: $grey-500;
-    }
-  }
-
+  // ── Pager ───────────────────────────────────────────────────────────────
   &__pager {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -233,10 +770,69 @@
       color: $primary;
     }
   }
+  // ── Responsive ──────────────────────────────────────────────────────────
+  @include respond-below(lg) {
+    &__case-head {
+      grid-template-columns: 1fr;
+    }
+
+    &__related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 
   @include respond-below(md) {
-    &__body,
-    &__specs {
+    &__header {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    &__brand {
+      width: 150px;
+      padding: 12px 16px;
+    }
+
+    &__columns {
+      grid-template-columns: 1fr;
+    }
+
+    &__screens {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__website-compact {
+      grid-template-columns: minmax(0, 1fr);
+
+      &.is-phone {
+        grid-template-columns: minmax(0, 1fr);
+
+        .work-detail__phone {
+          --reel-h: min(420px, 72vw);
+        }
+      }
+
+      &.is-flipped {
+        grid-template-columns: minmax(0, 1fr);
+
+        .work-detail__screen,
+        .work-detail__phone,
+        .work-detail__website-note {
+          order: initial;
+        }
+
+        &.is-phone {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    }
+
+    &__showreel {
+      --reel-h: 420px;
+      margin-inline: -$page-gutter;
+      border-radius: 0;
+    }
+
+    &__related-grid {
       grid-template-columns: 1fr;
     }
 
@@ -246,6 +842,11 @@
 
     &__pager-link.is-next {
       text-align: left;
+    }
+
+    &__sound {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
   }
 }

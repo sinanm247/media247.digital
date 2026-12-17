@@ -1,12 +1,12 @@
 import { Link, NavLink } from 'react-router-dom';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
+import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { NAV_LINKS } from '../../../Datasets/navigation';
 import { enterStyle } from '../Entrance/enterStyle';
 import StartProjectCard from '../StartProjectCard/StartProjectCard';
 import './Navbar.scss';
 
 export default function Navbar({ variant = 'default', rightSlot }) {
-  const logo = THEME_ASSETS['theme-1'].logo.main;
+  const logo = SITE_ASSETS.logo.main;
   const slot = rightSlot === undefined ? <StartProjectCard /> : rightSlot;
 
   return (

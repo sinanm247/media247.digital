@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import LineReveal from '../../Common/LineReveal/LineReveal';
 import { useSectionTheme } from '../../../Context/SectionThemeContext';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
+import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import './HomeAbout.scss';
 
@@ -14,7 +14,7 @@ const ABOUT_SECTION_THEME = {
 };
 
 const { about } = SITE_CONTENT;
-const assets = THEME_ASSETS['theme-1'];
+const assets = SITE_ASSETS;
 
 export default function HomeAbout() {
   const sectionRef = useRef(null);

@@ -1,9 +1,7 @@
 import { useEffect, useRef } from 'react';
 import LineReveal from '../../Common/LineReveal/LineReveal';
-import ServicesThemeToggle from '../../Common/ServicesThemeToggle/ServicesThemeToggle';
 import { useSectionTheme } from '../../../Context/SectionThemeContext';
-import { useServicesTheme } from '../../../Context/ServicesThemeContext';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
+import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import './HomeServices.scss';
 
@@ -22,8 +20,7 @@ export default function HomeServices() {
   const fillRef     = useRef(null);
   const counterRef  = useRef(null);
   const { setSectionTheme } = useSectionTheme();
-  const { theme: servicesTheme } = useServicesTheme();
-  const themeServices = THEME_ASSETS[servicesTheme].services;
+  const themeServices = SITE_ASSETS.services;
 
   // Section theme observer
   useEffect(() => {
@@ -137,7 +134,6 @@ export default function HomeServices() {
             ({services.sectionNum})
           </span>
           <span className="home-services__strip-label">(Services)</span>
-          <ServicesThemeToggle />
           <span className="home-services__strip-copy">© {new Date().getFullYear()}</span>
         </div>
 

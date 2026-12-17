@@ -3,16 +3,16 @@ import AboutStrip from '../AboutStrip/AboutStrip';
 import LineReveal from '../../Common/LineReveal/LineReveal';
 import { useInclineReveal } from '../../../Hooks/useInclineReveal';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
-import ahmed from '../../../assets/Theme-1/Team/Ahmed.webp';
-import sanal from '../../../assets/Theme-1/Team/Sanal.webp';
-import reynold from '../../../assets/Theme-1/Team/Reynold.webp';
-import yupar from '../../../assets/Theme-1/Team/Yupar.webp';
-import sadik from '../../../assets/Theme-1/Team/Sadik.webp';
-import mizna from '../../../assets/Theme-1/Team/Mizna.webp';
-import sinan from '../../../assets/Theme-1/Team/Sinan.webp';
-import sierra from '../../../assets/Theme-1/Team/Sierra.webp';
-import john from '../../../assets/Theme-1/Team/John.webp';
-import ayoshi from '../../../assets/Theme-1/Team/Ayoshi.webp';
+import ahmed from '../../../assets/Team/Ahmed.webp';
+import sanal from '../../../assets/Team/Sanal.webp';
+import reynold from '../../../assets/Team/Reynold.webp';
+import yupar from '../../../assets/Team/Yupar.webp';
+import sadik from '../../../assets/Team/Sadik.webp';
+import mizna from '../../../assets/Team/Mizna.webp';
+import sinan from '../../../assets/Team/Sinan.webp';
+import sierra from '../../../assets/Team/Sierra.webp';
+import john from '../../../assets/Team/John.webp';
+import ayoshi from '../../../assets/Team/Ayoshi.webp';
 import './AboutTeam.scss';
 
 const PHOTOS = {

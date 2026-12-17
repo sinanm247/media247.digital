@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import Seo from '../Components/Common/Seo/Seo';
 import WorkDetail from '../Components/WorkPage/WorkDetail/WorkDetail';
 import { useSectionTheme } from '../Context/SectionThemeContext';
-import { SITE_CONTENT } from '../Datasets/siteContent';
+import { industryLabel } from '../Datasets/portfolio';
+import { PORTFOLIO } from '../Datasets/portfolioAssets';
 import { useParams } from 'react-router-dom';
 
 const WORK_DETAIL_THEME = {
@@ -15,14 +16,14 @@ const WORK_DETAIL_THEME = {
 export default function WorkDetailPage() {
   const { setSectionTheme } = useSectionTheme();
   const { slug } = useParams();
-  const item = SITE_CONTENT.portfolio.items.find((entry) => entry.slug === slug);
+  const item = PORTFOLIO.find((entry) => entry.slug === slug);
 
   useEffect(() => {
     setSectionTheme(WORK_DETAIL_THEME);
   }, [setSectionTheme]);
 
   const title = item
-    ? `${item.client} | ${item.service} | Media247 Digital`
+    ? `${item.client} | ${industryLabel(item.industry)} | Media247 Digital`
     : 'Work | Media247 Digital';
   const description = item?.summary || 'Selected work from Media247 Digital.';
 
@@ -30,7 +31,7 @@ export default function WorkDetailPage() {
     <>
       <Seo title={title} description={description} path={item ? `/work/${item.slug}` : '/work'} />
       <main>
-        <WorkDetail />
+        <WorkDetail key={slug} />
       </main>
     </>
   );

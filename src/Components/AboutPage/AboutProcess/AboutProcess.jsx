@@ -2,11 +2,11 @@ import { useRef } from 'react';
 import AboutStrip from '../AboutStrip/AboutStrip';
 import LineReveal from '../../Common/LineReveal/LineReveal';
 import { useInclineReveal } from '../../../Hooks/useInclineReveal';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
+import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import './AboutProcess.scss';
 
-const featureImage = THEME_ASSETS['theme-1'].images.image1;
+const featureImage = SITE_ASSETS.images.image1;
 
 export default function AboutProcess() {
   const sectionRef = useRef(null);

@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
+import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import './StartProjectCard.scss';
 
-const photo = THEME_ASSETS['theme-2'].images.image3;
+const photo = SITE_ASSETS.images.image3;
 
 export default function StartProjectCard() {
   const { kicker, title, role, path } = SITE_CONTENT.projectCard;

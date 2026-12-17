@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
+import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import './HomeCta.scss';
 
@@ -12,7 +12,7 @@ const CROSS_POSITIONS = [
 
 export default function HomeCta() {
   const { headingLeft, headingRight, tagline, cta, ctaPath } = SITE_CONTENT.cta;
-  const bannerCta = THEME_ASSETS['theme-1'].banners.banner3;
+  const bannerCta = SITE_ASSETS.banners.banner3;
 
   return (
     <section className="home-cta" aria-label="Call to Action">

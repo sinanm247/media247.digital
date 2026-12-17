@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 import Navbar from '../../Common/Navbar/Navbar';
 import { enterStyle } from '../../Common/Entrance/enterStyle';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
+import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
 import './AboutHero.scss';
 
-const banner = THEME_ASSETS['theme-2'].images.image3;
+const banner = SITE_ASSETS.images.image3;
 
 const PLUS_MARKS = [
   { top: '36%', left: '10%' },

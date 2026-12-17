@@ -12,6 +12,8 @@ dist
 dist-ssr
 Docs/*
 *.local
+src/assets/Theme-1/Portfolio/New-Portfolio/
+.tmp-portfolio/
 
 # Editor directories and files
 .vscode/*

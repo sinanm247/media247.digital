@@ -309,6 +309,8 @@ export function attachHeroRipple(section, image, canvas) {
     lastY = y;
     hasLast = true;
     lastStamp = now;
+    // Keep canvas texture in sync with the live <img> (avoids stale HMR assets).
+    upload();
     section.classList.remove('is-settling');
     section.classList.add('is-rippling');
     wake();
@@ -329,8 +331,9 @@ export function attachHeroRipple(section, image, canvas) {
   section.addEventListener('pointermove', stamp);
   section.addEventListener('pointerdown', onDown);
   section.addEventListener('pointerleave', onLeave);
+  // Re-upload whenever the <img> src finishes loading (HMR / asset swaps).
+  image.addEventListener('load', onReady);
   if (image.complete && image.naturalWidth) onReady();
-  else image.addEventListener('load', onReady, { once: true });
 
   return () => {
     disposed = true;

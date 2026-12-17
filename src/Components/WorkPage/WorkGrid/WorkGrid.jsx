@@ -1,43 +1,40 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import AboutStrip from '../../AboutPage/AboutStrip/AboutStrip';
 import LineReveal from '../../Common/LineReveal/LineReveal';
+import WorkCard from '../WorkCard/WorkCard';
 import { useInclineReveal } from '../../../Hooks/useInclineReveal';
-import { useTheme } from '../../../Context/ThemeContext';
-import { THEME_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
+import { PORTFOLIO_INDUSTRIES } from '../../../Datasets/portfolio';
+import { PORTFOLIO } from '../../../Datasets/portfolioAssets';
 import './WorkGrid.scss';
 
-function CardMedia({ item }) {
-  if (item.type === 'video') {
-    return (
-      <>
-        <video className="work-card__blur" src={item.src} autoPlay muted loop playsInline aria-hidden="true" />
-        <video className="work-card__frame" src={item.src} autoPlay muted loop playsInline />
-      </>
-    );
-  }
-
-  return (
-    <>
-      <img className="work-card__blur" src={item.src} alt="" aria-hidden="true" />
-      <img className="work-card__frame" src={item.src} alt="" />
-    </>
-  );
-}
+const TABS = [
+  { id: 'all', label: 'All', count: PORTFOLIO.length },
+  ...PORTFOLIO_INDUSTRIES.map((industry) => ({
+    ...industry,
+    count: PORTFOLIO.filter((item) => item.industry === industry.id).length,
+  })).filter((tab) => tab.count > 0),
+];
 
 export default function WorkGrid() {
   const sectionRef = useRef(null);
-  const { theme } = useTheme();
-  const media = THEME_ASSETS[theme].portfolio;
-  const { items, pageIndex, pageLabel, statementBold, statementFade } = SITE_CONTENT.portfolio;
-  const year = new Date().getFullYear();
+  const listRef = useRef(null);
+  const [params, setParams] = useSearchParams();
+  const { pageIndex, pageLabel, statementBold, statementFade } = SITE_CONTENT.portfolio;
   useInclineReveal(sectionRef);
 
-  const cards = items.map((item) => ({
-    ...item,
-    ...(media[item.media] || {}),
-  }));
+  const requested = params.get('industry');
+  const active = TABS.some((tab) => tab.id === requested) ? requested : 'all';
+  const cards = active === 'all' ? PORTFOLIO : PORTFOLIO.filter((item) => item.industry === active);
+
+  const select = (id) => {
+    setParams(id === 'all' ? {} : { industry: id }, { replace: true, preventScrollReset: true });
+    const list = listRef.current;
+    if (list && list.getBoundingClientRect().top < 0) {
+      list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <section ref={sectionRef} className="work-grid" aria-labelledby="work-grid-title">
@@ -50,23 +47,26 @@ export default function WorkGrid() {
           </LineReveal>
         </h2>
       </div>
-      <div className="work-grid__list">
+
+      <div ref={listRef} className="work-grid__filters" role="tablist" aria-label="Filter work by industry">
+        {TABS.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={active === tab.id}
+            className={`work-grid__tab${active === tab.id ? ' is-active' : ''}`}
+            onClick={() => select(tab.id)}
+          >
+            {tab.label}
+            <sup>{String(tab.count).padStart(2, '0')}</sup>
+          </button>
+        ))}
+      </div>
+
+      <div key={active} className="work-grid__list" role="tabpanel">
         {cards.map((item) => (
-          <article key={item.id} className="work-card">
-            <Link to={`/work/${item.slug}`} className="work-card__link">
-              <div className="work-card__well">
-                <CardMedia item={item} />
-              </div>
-              <div className="work-card__meta">
-                <span className="work-card__index">({item.index})</span>
-                <p className="work-card__copy">
-                  <span className="work-card__name">{item.client}</span>
-                  <span className="work-card__service">{item.service}</span>
-                </p>
-                <span className="work-card__year">© {year}</span>
-              </div>
-            </Link>
-          </article>
+          <WorkCard key={item.slug} item={item} />
         ))}
       </div>
     </section>
