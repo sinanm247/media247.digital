@@ -256,9 +256,9 @@ export const SITE_CONTENT = {
 
   contactPage: {
     title: 'Get in Touch',
-    intro: 'Tell us the job. We reply from contact@media247.digital.',
+    intro: 'Tell us the job. We reply from info@media247.digital.',
     submit: 'Submit',
-    email: 'contact@media247.digital',
+    email: 'info@media247.digital',
     categoryPlaceholder: 'Select',
     emailPlaceholder: 'name@company.com',
     messagePlaceholder: 'The offer, the channel, and when you need a number.',
@@ -279,7 +279,7 @@ export const SITE_CONTENT = {
 
   projectCard: {
     kicker: 'Start a project',
-    title: 'contact@media247.digital',
+    title: 'info@media247.digital',
     role: 'New business',
     path: '/contact',
   },
@@ -287,7 +287,7 @@ export const SITE_CONTENT = {
   footer: {
     tagline: "Let's figure out what's working for your brand.",
     place: 'Media247 Digital, a digital marketing agency in Dubai, UAE.',
-    email: 'hello@media247.digital',
+    email: 'info@media247.digital',
     cta: 'Contact Now',
     ctaPath: '/contact',
     wordmarkA: 'MEDIA247',
