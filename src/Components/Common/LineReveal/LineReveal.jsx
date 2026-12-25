@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './LineReveal.scss';
 
-const FADE_CLASS = /(?:^|\s)(?:is-fade|home-services__intro-fade)(?:\s|$)/;
+const FADE_CLASS = /(?:^|\s)(?:is-fade|home-services__intro-fade|home-solutions__intro-fade)(?:\s|$)/;
 
 function fadeOf(node, root) {
   let el = node.parentElement;

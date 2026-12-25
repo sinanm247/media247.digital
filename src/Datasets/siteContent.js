@@ -76,6 +76,7 @@ export const SITE_CONTENT = {
     body: 'Our process begins with a deep dive into client goals during the onboarding phase. We then craft a tailored strategy, develop culturally resonant creatives, and execute campaigns across chosen platforms. Throughout, we closely monitor performance, making real-time adjustments to optimize results. Finally, we analyze the outcomes, providing insights and recommendations for future campaigns.',
   },
 
+  // Parked: services are no longer the main product. Content is kept for later reuse.
   services: {
     sectionNum: '03',
     introBold: 'Digital marketing services in Dubai:',

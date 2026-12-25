@@ -5,6 +5,7 @@ import { attachHeroRipple } from './heroRipple';
 import { useSectionTheme } from '../../../Context/SectionThemeContext';
 import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
+import { SOLUTIONS } from '../../../Datasets/solutions';
 import './HomeHero.scss';
 
 const HERO_SECTION_THEME = {
@@ -22,7 +23,10 @@ const CROSS_POSITIONS = [
 ];
 
 const heroBanner = SITE_ASSETS.banners.banner1;
-const { eyebrow, cta, tags: SERVICE_TAGS } = SITE_CONTENT.hero;
+const { eyebrow, cta } = SITE_CONTENT.hero;
+// Parked: hero tags used to list services.
+// const { tags: SERVICE_TAGS } = SITE_CONTENT.hero;
+const SERVICE_TAGS = SOLUTIONS.map((item) => item.title);
 
 export default function HomeHero() {
   const sectionRef = useRef(null);
@@ -136,7 +140,7 @@ export default function HomeHero() {
         </p>
 
         <div className="enter-rise" style={enterStyle(600, 0, 1170, 'spring')}>
-          <a href="#services" className="home-hero__cta enter-rise__in">
+          <a href="#solutions" className="home-hero__cta enter-rise__in">
             <span>{cta}</span>
             <span className="home-hero__cta-line" aria-hidden="true" />
             <span className="home-hero__cta-arrow" aria-hidden="true">↗</span>
@@ -148,7 +152,7 @@ export default function HomeHero() {
 
           {/* Left: service tags + copyright strip */}
           <div className="home-hero__bottom-left">
-            <ul className="home-hero__tags" aria-label="Core services">
+            <ul className="home-hero__tags" aria-label="Solutions">
               {SERVICE_TAGS.map((tag, i) => (
                 <li
                   key={tag}

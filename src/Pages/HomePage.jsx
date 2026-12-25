@@ -2,7 +2,9 @@ import Seo from '../Components/Common/Seo/Seo';
 import HomeHero from '../Components/HomePage/HomeHero/HomeHero';
 import HomeAbout from '../Components/HomePage/HomeAbout/HomeAbout';
 import HomePortfolio from '../Components/HomePage/HomePortfolio/HomePortfolio';
-import HomeServices from '../Components/HomePage/HomeServices/HomeServices';
+// Parked: services section stays in the repo, unused for now.
+// import HomeServices from '../Components/HomePage/HomeServices/HomeServices';
+import HomeSolutions from '../Components/HomePage/HomeSolutions/HomeSolutions';
 import HomeCta from '../Components/HomePage/HomeCta/HomeCta';
 import HomeStats from '../Components/HomePage/HomeStats/HomeStats';
 import ContactForm from '../Components/ContactPage/ContactForm/ContactForm';
@@ -21,7 +23,8 @@ export default function HomePage() {
         <HomeHero />
         <HomeAbout />
         <HomePortfolio />
-        <HomeServices />
+        {/* <HomeServices /> */}
+        <HomeSolutions />
         <HomeStats />
         <HomeCta />
         <AboutFaq

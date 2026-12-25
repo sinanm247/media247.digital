@@ -1,0 +1,21 @@
+/* Apply background-image to the card; place title/description in its content child. */
+.solution-card {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-color: #171717;
+  color: #fff;
+}
+.solution-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,.38) 45%, rgba(0,0,0,.8));
+}
+.solution-card__content {
+  padding: clamp(1.25rem, 2vw, 2rem);
+}

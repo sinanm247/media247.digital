@@ -3,6 +3,7 @@ import Navbar from '../../Common/Navbar/Navbar';
 import { enterStyle } from '../../Common/Entrance/enterStyle';
 import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { SITE_CONTENT } from '../../../Datasets/siteContent';
+import { SOLUTIONS } from '../../../Datasets/solutions';
 import './ContactForm.scss';
 
 const photo = SITE_ASSETS.images.image2;
@@ -15,7 +16,7 @@ const EMPTY = {
   message: '',
 };
 
-export default function ContactForm({ withNav = true }) {
+export default function ContactForm({ withNav = true, defaultCategory = '' }) {
   const {
     title,
     intro,
@@ -33,8 +34,10 @@ export default function ContactForm({ withNav = true }) {
     asideBody,
     location,
   } = SITE_CONTENT.contactPage;
-  const categories = SITE_CONTENT.services.list.map((item) => item.title);
-  const [values, setValues] = useState(EMPTY);
+  // Parked: contact categories used to come from the services list.
+  // const categories = SITE_CONTENT.services.list.map((item) => item.title);
+  const categories = SOLUTIONS.map((item) => item.title);
+  const [values, setValues] = useState({ ...EMPTY, category: defaultCategory });
   const [errors, setErrors] = useState({});
 
   const setField = (key) => (event) => {

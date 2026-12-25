@@ -1,0 +1,87 @@
+@use '../../../Styles/variables' as *;
+@use '../../../Styles/mixins' as *;
+
+.home-solutions {
+  position: relative;
+  z-index: 2;
+  background: $black;
+  color: $white;
+  padding-top: clamp(130px, 15vw, 180px);
+  padding-bottom: clamp(56px, 8vw, 96px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 202px;
+    background: $white;
+    z-index: 10;
+    pointer-events: none;
+    clip-path: polygon(
+      0 calc(180px - var(--solutions-progress, 0) * 90px),
+      100% calc(180px - var(--solutions-progress, 0) * 180px),
+      100% 0,
+      0 0
+    );
+  }
+
+  &__strip {
+    @include page-gutter;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  &__strip-index,
+  &__strip-label,
+  &__strip-copy {
+    font-family: $font-sans;
+    font-size: 0.75rem;
+    font-weight: $fw-light;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  &__strip-index {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__strip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $primary;
+  }
+
+  &__intro-wrap {
+    @include page-gutter;
+    padding-top: clamp(36px, 5vw, 64px);
+  }
+
+  &__intro {
+    margin: 0;
+    max-width: 18em;
+    font-family: $font-sans;
+    font-size: clamp(1.8rem, 3.6vw, 3.4rem);
+    font-weight: $fw-medium;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: #ffffff;
+  }
+
+  &__intro-fade {
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  &__picker {
+    @include page-gutter;
+    padding-top: clamp(32px, 4vw, 56px);
+  }
+}

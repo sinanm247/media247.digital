@@ -3,6 +3,7 @@ import { SITE_ASSETS } from '../../../Datasets/themeAssets';
 import { NAV_LINKS } from '../../../Datasets/navigation';
 import { enterStyle } from '../Entrance/enterStyle';
 import StartProjectCard from '../StartProjectCard/StartProjectCard';
+import SolutionsMenu from './SolutionsMenu';
 import './Navbar.scss';
 
 export default function Navbar({ variant = 'default', rightSlot }) {
@@ -23,19 +24,23 @@ export default function Navbar({ variant = 'default', rightSlot }) {
           <ul className="navbar__list">
             {NAV_LINKS.map(({ number, label, path }, index) => (
               <li key={path}>
-                <NavLink
-                  to={path}
-                  className={({ isActive }) =>
-                    `navbar__link enter-rise${isActive ? ' is-active' : ''}`
-                  }
-                  style={enterStyle(400 + index * 100, -10, 500)}
-                  end={path === '/'}
-                >
-                  <span className="navbar__label enter-rise__in">
-                    {label}
-                    <span className="navbar__num" aria-hidden="true">{number}</span>
-                  </span>
-                </NavLink>
+                {label === 'Solutions' ? (
+                  <SolutionsMenu index={index} number={number} />
+                ) : (
+                  <NavLink
+                    to={path}
+                    className={({ isActive }) =>
+                      `navbar__link enter-rise${isActive ? ' is-active' : ''}`
+                    }
+                    style={enterStyle(400 + index * 100, -10, 500)}
+                    end={path === '/'}
+                  >
+                    <span className="navbar__label enter-rise__in">
+                      {label}
+                      <span className="navbar__num" aria-hidden="true">{number}</span>
+                    </span>
+                  </NavLink>
+                )}
               </li>
             ))}
           </ul>

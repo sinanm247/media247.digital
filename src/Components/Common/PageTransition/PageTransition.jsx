@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import './PageTransition.scss';
 
 const CARD_PATHS = new Set();
-const FADE_MS = 1900;
+const FADE_MS = 260;
 const CARD_MS = 880;
 
 function variantFor(pathname) {
