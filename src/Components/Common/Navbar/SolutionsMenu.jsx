@@ -58,6 +58,14 @@ export default function SolutionsMenu({ index, number }) {
       if (event.target.closest?.('.solutions-menu__panel')) return;
       close();
     };
+    const onMouseOver = (event) => {
+      const target = event.target;
+      if (wrapRef.current?.contains(target)) return;
+      if (target.closest?.('.solutions-menu__panel')) return;
+      if (target.closest?.('.navbar__link, .navbar__brand, .start-project')) {
+        close();
+      }
+    };
     const onResize = () => {
       const rect = wrapRef.current?.getBoundingClientRect();
       if (rect) setPanelTop(Math.round(rect.bottom + 8));
@@ -65,11 +73,13 @@ export default function SolutionsMenu({ index, number }) {
 
     window.addEventListener('keydown', onKey);
     window.addEventListener('pointerdown', onPointer);
+    document.addEventListener('mouseover', onMouseOver);
     window.addEventListener('resize', onResize);
     window.addEventListener('scroll', onResize, { passive: true });
     return () => {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('mouseover', onMouseOver);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', onResize);
     };
@@ -83,6 +93,7 @@ export default function SolutionsMenu({ index, number }) {
           <button
             type="button"
             className="solutions-menu__backdrop"
+            style={{ top: panelTop }}
             aria-label="Close solutions menu"
             onClick={closeMenu}
           />

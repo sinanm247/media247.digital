@@ -25,7 +25,7 @@ const PHOTOS = {
   sinan,
   sierra,
   john,
-  ayoshi,
+  // ayoshi,
 };
 
 const MIN_COPIES = 2;

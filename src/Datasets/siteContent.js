@@ -10,8 +10,8 @@ export const SITE_CONTENT = {
     description: 'The work, with the numbers still in it.',
     pageIndex: '01',
     pageLabel: 'Work',
-    statementBold: 'The work we can put a name on, from the first cut to the job that paid for itself,',
-    statementFade: 'still on it.',
+    statementBold: 'Campaigns, content and websites we have built for brands across the UAE.',
+    statementFade: 'Each project shows what we did and the numbers it brought back.',
     cta: 'View All Work',
   },
 
@@ -425,7 +425,7 @@ export const SITE_CONTENT = {
         { id: 'sierra', name: 'Sierra Raj', role: 'Graphic Designer', line: 'Designs creative that carries the campaign.' },
         { id: 'john', name: 'John Kenneth dela Cruz', role: 'Videographer', line: 'Creates engaging videos for brands and campaigns.' },
         { id: 'yupar', name: 'Yupar Yone Oo', role: 'Social Media Account Manager', line: 'Manages social media accounts and client campaigns.' },
-        { id: 'ayoshi', name: 'Ayoshi Biswas', role: 'SEO Specialist', line: 'Drives organic growth through SEO and AI search optimization.' },
+        // { id: 'ayoshi', name: 'Ayoshi Biswas', role: 'SEO Specialist', line: 'Drives organic growth through SEO and AI search optimization.' },
       ],
     },
 
